@@ -3,12 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Maruko restaurante japonés | Sants-Montjuïc</title>
-    <meta
-      name="description"
-      content="Maruko restaurante japonés en Carrer de Gavà, 89, Sants-Montjuïc, Barcelona. Sushi, nigiri, uramaki y cocina japonesa de barrio con una mirada cuidada."
-    />
+    <title>Maruko | Buffet japonés a la carta y sushi en Sants, Barcelona</title>
+    <meta name="description" content="Buffet japonés a la carta en Sants. Consulta precios de mediodía y noche, platos para llevar y horarios. Reserva en Maruko, Carrer de Gavà, 89, Barcelona." />
     <link rel="canonical" href="https://www.marukobcn.com/" />
+    <meta property="og:url" content="https://www.marukobcn.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="Maruko · Buffet japonés a la carta en Sants" />
+    <meta property="og:description" content="Sushi y platos calientes en Carrer de Gavà, 89, Barcelona. Consulta la carta, los precios y cómo llegar." />
+    <meta property="og:image" content="https://www.marukobcn.com/maruko-github-upload/assets/maruko-sushi-hero.png" />
+    <link rel="preload" as="image" href="maruko-github-upload/assets/maruko-sushi-hero.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "@id": "https://www.marukobcn.com/#maruko",
+        "name": "Maruko restaurante japonés",
+        "url": "https://www.marukobcn.com/",
+        "image": "https://www.marukobcn.com/maruko-github-upload/assets/maruko-sushi-hero.png",
+        "telephone": "+34931862778",
+        "servesCuisine": ["Japanese", "Sushi"],
+        "hasMenu": "https://www.marukobcn.com/maruko-github-upload/carta-maruko.pdf",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Carrer de Gavà, 89",
+          "postalCode": "08014",
+          "addressLocality": "Barcelona",
+          "addressCountry": "ES"
+        },
+        "openingHours": ["Tu,We,Th,Fr,Sa,Su 12:30-16:30", "Tu,We,Th,Fr,Sa,Su 20:00-23:30"]
+      }
+    </script>
     <style>
       :root {
         --paper: #f7f3eb;
@@ -206,7 +231,7 @@
       }
 
       .hero {
-        min-height: 94dvh;
+        min-height: min(94svh, 920px);
         display: grid;
         align-items: end;
         position: relative;
@@ -227,7 +252,7 @@
       }
 
       .hero-content {
-        padding: 132px 0 54px;
+        padding: 122px 0 46px;
       }
 
       .place-label {
@@ -268,53 +293,72 @@
         font-size: clamp(0.82rem, 1.4vw, 1.05rem);
         font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.28em;
+        letter-spacing: 0.12em;
+        line-height: 1.4;
       }
 
-      .hero-copy {
-        max-width: 600px;
-        margin: 22px 0 0;
-        color: rgba(255, 255, 255, 0.82);
-        font-size: 1.14rem;
+      .hero-rating {
+        display: inline-block;
+        padding: 12px 0;
+        font-size: 0.96rem;
+        color: #fff9ee;
+        text-underline-offset: 4px;
       }
 
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 28px;
+      .hero-rating:hover, .hero-links a, .menu-note a, .guide a {
+        text-decoration: underline;
+        text-underline-offset: 4px;
       }
 
-      .hero-strip {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1px;
-        margin-top: 42px;
-        max-width: 980px;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        background: rgba(255, 255, 255, 0.16);
+      .hero-rating strong, .hero-prices b {
+        color: #ffda8b;
+        white-space: nowrap;
       }
 
-      .hero-fact {
-        padding: 19px 20px;
-        background: rgba(17, 14, 12, 0.56);
+      .hero-prices {
+        width: min(100%, 530px);
+        margin: 8px 0 0;
+        background: linear-gradient(90deg, transparent, #100c0980 65%, transparent);
+        text-shadow: 0 1px 3px #100c09;
+        border-block: 1px solid #ffffff61;
+        padding: 14px 0;
+        font-variant-numeric: tabular-nums;
       }
 
-      .hero-fact strong {
-        display: block;
-        margin-bottom: 4px;
+      .hero-prices dt {
+        color: #fff4e2;
         font-size: 0.94rem;
       }
 
-      .hero-fact span {
-        color: rgba(255, 255, 255, 0.72);
-        font-size: 0.9rem;
+      .hero-prices dd {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 24px;
+        margin: 2px 0 0;
+        font-size: 1.22rem;
       }
 
-      .hero-fact a {
-        text-decoration: underline;
-        text-underline-offset: 3px;
+      .hero-prices dd + dt { margin-top: 12px; }
+      .hero-prices span { white-space: nowrap; }
+
+      .hero-note, .hero-hours {
+        margin: 10px 0 0;
+        font-size: 0.94rem;
+        color: #fff9ee;
       }
+
+      .hero-actions, .hero-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .hero-actions .button { min-width: 154px; min-height: 48px; }
+      .hero-actions .button-light { background: #19161380; }
+      .hero-links { margin: 12px 0 0; gap: 4px 20px; font-size: 0.94rem; }
+      .hero-links a { padding-block: 8px; }
 
       .section {
         padding: 92px 0;
@@ -393,61 +437,30 @@
         font-size: 1.05rem;
       }
 
-      .intro-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 28px;
-        align-items: stretch;
+      .menu-note {
+        max-width: 900px;
+        margin: 20px 0 26px;
       }
 
-      .intro-image {
-        min-height: 520px;
-        border-radius: var(--radius);
-        overflow: hidden;
-      }
-
-      .intro-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .intro-copy {
-        display: grid;
-        align-content: space-between;
-        gap: 32px;
-        padding: 8px 0;
-      }
-
-      .intro-copy p {
-        margin: 0;
-        max-width: 560px;
+      .guide-langs { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+      .guide-langs button {
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        cursor: pointer;
         color: var(--muted);
-        font-size: 1.22rem;
+        padding: 10px 0;
       }
-
-      .notes {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+      .guide-langs [aria-pressed="true"] {
+        color: var(--accent);
+        border-color: currentColor;
+        font-weight: 700;
       }
-
-      .note {
-        min-height: 132px;
-        padding: 18px;
-        border: 1px solid var(--soft-line);
-        border-radius: var(--radius);
-        background: rgba(255, 255, 255, 0.62);
-      }
-
-      .note strong {
-        display: block;
-        margin-bottom: 8px;
-      }
-
-      .note span {
-        color: var(--muted);
-      }
+      .guide details { border-bottom: 1px solid var(--line); }
+      .guide summary { cursor: pointer; font-weight: 650; padding: 18px 0; }
+      .guide summary::marker { color: var(--accent); }
+      .guide p { max-width: 76ch; margin: 0 0 18px; }
+      .guide a, .menu-note a { color: var(--accent); font-weight: 600; }
 
       .menu-toolbar {
         display: flex;
@@ -906,11 +919,7 @@
         line-height: 1;
       }
 
-      .stars,
-      .review-stars {
-        color: #d4aa43;
-        letter-spacing: 0.08em;
-      }
+      .rating-number small { font-size: 0.38em; color: var(--gold); }
 
       .reviews-copy {
         display: grid;
@@ -921,79 +930,6 @@
 
       .reviews-copy h3 {
         font-size: 2.15rem;
-      }
-
-      .review-carousel {
-        margin-top: 12px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: rgba(255, 253, 248, 0.82);
-      }
-
-      .review-stage,
-      .review-slide {
-        min-height: 260px;
-      }
-
-      .review-slide {
-        display: none;
-        align-content: center;
-        padding: 38px clamp(24px, 6vw, 76px);
-      }
-
-      .review-slide.is-active {
-        display: grid;
-      }
-
-      .review-slide blockquote {
-        max-width: 850px;
-        margin: 20px 0;
-        font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-        font-size: clamp(1.45rem, 3vw, 2.35rem);
-        line-height: 1.25;
-      }
-
-      .review-slide cite {
-        color: var(--muted);
-        font-size: 0.9rem;
-        font-style: normal;
-      }
-
-      .review-controls {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 16px;
-        padding: 0 24px 24px;
-      }
-
-      .review-arrow {
-        width: 42px;
-        height: 42px;
-        border: 1px solid var(--line);
-        border-radius: 50%;
-        background: transparent;
-        cursor: pointer;
-      }
-
-      .review-dots {
-        display: flex;
-        gap: 8px;
-      }
-
-      .review-dot {
-        width: 9px;
-        height: 9px;
-        padding: 0;
-        border: 0;
-        border-radius: 50%;
-        background: rgba(17, 19, 18, 0.22);
-        cursor: pointer;
-      }
-
-      .review-dot.is-active {
-        background: var(--accent);
       }
 
       .visit-grid {
@@ -1169,7 +1105,7 @@
         display: none;
       }
 
-      .reveal {
+      :where(.js-reveal) .reveal {
         opacity: 0;
         transform: translateY(16px);
         transition:
@@ -1213,7 +1149,6 @@
         }
 
         .section-title,
-        .intro-grid,
         .takeaway-grid,
         .reviews-head,
         .visit-grid,
@@ -1251,12 +1186,14 @@
         }
 
         .hero {
-          min-height: 78dvh;
+          min-height: min(88svh, 780px);
+          background-color: #0003;
+          background-blend-mode: normal, normal, multiply;
           background-position: 58% center;
         }
 
         .hero-content {
-          padding: 104px 0 32px;
+          padding: 98px 0 28px;
         }
 
         h1 span {
@@ -1274,16 +1211,15 @@
           font-size: 2.2rem;
         }
 
-        .hero-copy,
-        .section-title p,
-        .intro-copy p {
-          font-size: 1rem;
-        }
-
-        .hero-strip,
-        .notes {
-          grid-template-columns: 1fr;
-        }
+        .section-title p { font-size: 1rem; }
+        .place-label { margin: 0 0 16px; font-size: 0.76rem; letter-spacing: 0.08em; }
+        h1 small { font-size: 0.87rem; letter-spacing: 0.06em; text-transform: none; }
+        .hero-rating { font-size: 0.87rem; }
+        .hero-prices dt, .hero-note, .hero-hours, .hero-links { font-size: 0.87rem; }
+        .hero-prices dd { font-size: clamp(1rem, 4.65vw, 1.17rem); gap: 2px 14px; }
+        .hero-actions { gap: 8px; margin-top: 18px; }
+        .hero-actions .button { min-width: 0; padding: 0 10px; flex: 1; }
+        .hero-links { gap: 0 16px; }
 
         .menu-entry {
           min-height: 330px;
@@ -1341,20 +1277,10 @@
           padding: 24px;
         }
 
-        .review-stage,
-        .review-slide {
-          min-height: 300px;
-        }
-
-        .review-slide {
-          padding: 30px 22px;
-        }
-
         .section {
           padding: 54px 0;
         }
 
-        .intro-image,
         .map-panel {
           min-height: 360px;
         }
@@ -1369,7 +1295,7 @@
         }
 
         body {
-          padding-bottom: 66px;
+          padding-bottom: calc(66px + env(safe-area-inset-bottom));
         }
 
         .mobile-actions {
@@ -1381,7 +1307,7 @@
           display: grid;
           grid-template-columns: 1fr 1fr;
           gap: 1px;
-          padding: 8px 12px;
+          padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
           background: rgba(17, 19, 18, 0.94);
           backdrop-filter: blur(14px);
         }
@@ -1390,6 +1316,18 @@
           min-height: 48px;
           border-radius: 6px;
         }
+      }
+
+      @media (max-width: 680px) and (max-height: 700px) {
+        .hero-content { padding: 82px 0 18px; }
+        .place-label { margin-bottom: 10px; }
+        h1 span { font-size: 3.2rem; }
+        h1 small { margin-top: 10px; }
+        .hero-rating { padding: 8px 0; font-size: 0.81rem; }
+        .hero-prices { padding: 8px 0; margin-top: 2px; }
+        .hero-prices dd + dt { margin-top: 6px; }
+        .hero-actions, .hero-links { margin-top: 8px; }
+        .hero-hours, .hero-note { margin-top: 6px; font-size: 0.82rem; }
       }
     </style>
   </head>
@@ -1405,9 +1343,9 @@
         </a>
 
         <nav class="nav" aria-label="Secciones principales">
-          <a href="#carta">Carta</a>
+          <a href="#carta">Carta y precios</a>
           <a href="#para-llevar">Para llevar</a>
-          <a href="#cocina">Cocina</a>
+          <a href="#cocina">Preguntas</a>
           <a href="#opiniones">Opiniones</a>
           <a href="#ubicacion">Ubicación</a>
         </nav>
@@ -1418,23 +1356,30 @@
 
     <main id="inicio">
       <section class="hero">
-        <div class="container hero-content reveal">
-          <p class="place-label">Carrer de Gavà, 89 · Sants-Montjuïc</p>
+        <div class="container hero-content">
+          <p class="place-label">Carrer de Gavà, 89 · Barcelona</p>
           <h1>
             <span>Maruko</span>
-            <small>Restaurante japonés · Barcelona</small>
+            <small>Buffet japonés a la carta en Sants</small>
           </h1>
-          <p class="hero-copy">
-            Sushi, nigiri y pequeños platos japoneses en una sala tranquila del barrio de Sants.
-            Producto fresco, servicio cercano y una carta pensada para compartir.
-          </p>
+          <a class="hero-rating" href="https://share.google/S0F1ULLBMyW6ABhVh" target="_blank" rel="noreferrer">
+            <strong>★ 4,6/5</strong> en Google · Más de 1.400 reseñas ↗
+          </a>
+          <dl class="hero-prices" aria-label="Precios por adulto en sala">
+            <dt>Mediodía · martes a viernes no festivos</dt>
+            <dd><span>Menú <b>14,95 €</b></span><span>Buffet <b>16,95 €</b></span></dd>
+            <dt>Noches, fines de semana y festivos</dt>
+            <dd><span>Menú <b>16,50 €</b></span><span>Buffet <b>21,95 €</b></span></dd>
+          </dl>
+          <p class="hero-note">Buffet por adulto · Bebida y postre aparte.<br />Una bebida por persona como mínimo.</p>
+          <p class="hero-hours">Martes a domingo · 12:30–16:30 y 20:00–23:30</p>
           <div class="hero-actions">
             <button class="button button-accent" type="button" data-menu-open data-menu-page="0">
               Ver carta
             </button>
             <a
               class="button button-light"
-              href="https://www.google.com/maps/search/?api=1&query=Carrer%20de%20Gav%C3%A0%2C%2089%2C%20Sants-Montju%C3%AFc%2C%2008014%20Barcelona"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Maruko+restaurante+japon%C3%A9s%2C+Carrer+de+Gav%C3%A0+89%2C+Barcelona"
               target="_blank"
               rel="noreferrer"
             >
@@ -1442,19 +1387,10 @@
             </a>
           </div>
 
-          <div class="hero-strip" aria-label="Información rápida">
-            <div class="hero-fact">
-              <strong>Buffet libre a la carta</strong>
-              <span>Más de 100 opciones preparadas al momento</span>
-            </div>
-            <div class="hero-fact">
-              <strong>Ambiente</strong>
-              <span>Íntimo, relajado y cómodo para venir en pareja o grupo</span>
-            </div>
-            <div class="hero-fact">
-              <strong>Para llevar</strong>
-              <span><a href="#para-llevar">Recogida sin mínimo · domicilio desde 18 €</a></span>
-            </div>
+          <div class="hero-links">
+            <a href="#carta">Qué incluye</a>
+            <a href="#cocina" lang="ca" data-guide-link="ca">En català</a>
+            <a href="#cocina" lang="en" data-guide-link="en">In English</a>
           </div>
         </div>
       </section>
@@ -1463,15 +1399,55 @@
         <div class="container">
           <div class="section-title reveal">
             <div>
-              <p class="kicker">Carta</p>
-              <h2>Toda la carta, en un solo lugar.</h2>
+              <p class="kicker">Precios por persona</p>
+              <h2>¿Menú o buffet?</h2>
             </div>
             <p>
-              Abre la carta y desliza hacia abajo para consultar platos, precios,
-              bebidas y postres.
+              Con el menú eliges cuatro platos. Con el buffet puedes pedir varias rondas
+              de sushi y platos calientes, que preparamos al momento y servimos en la mesa.
             </p>
           </div>
 
+          <div class="price-overview reveal" aria-label="Resumen de precios">
+            <article class="price-card">
+              <p class="kicker">De martes a viernes no festivos</p>
+              <h3>Mediodía</h3>
+              <div class="price-line">
+                <span>Menú · 4 platos, bebida y postre de la casa</span>
+                <strong>14,95 €</strong>
+              </div>
+              <div class="price-line">
+                <span>Buffet adultos</span>
+                <strong>16,95 €</strong>
+              </div>
+              <div class="price-line">
+                <span>Buffet infantil · hasta 1,30 m</span>
+                <strong>12,95 €</strong>
+              </div>
+            </article>
+            <article class="price-card">
+              <p class="kicker">Bebida no incluida</p>
+              <h3>Noches, fines de semana y festivos</h3>
+              <div class="price-line">
+                <span>Menú · 4 platos y postre de la casa (bebida aparte)</span>
+                <strong>16,50 €</strong>
+              </div>
+              <div class="price-line">
+                <span>Buffet adultos</span>
+                <strong>21,95 €</strong>
+              </div>
+              <div class="price-line">
+                <span>Buffet infantil · hasta 1,30 m</span>
+                <strong>13,95 €</strong>
+              </div>
+            </article>
+          </div>
+          <p class="menu-note">
+            <strong>El buffet es para toda la mesa.</strong> No incluye bebida ni postre.
+            Tanto en el menú como en el buffet hay que pedir al menos una bebida por persona.
+            Algunos platos no están disponibles en el buffet de mediodía.
+            <a href="maruko-github-upload/carta-maruko.pdf" target="_blank" rel="noreferrer">Ver carta y condiciones en PDF</a>
+          </p>
           <button class="menu-entry reveal" type="button" data-menu-open data-menu-page="0">
             <span class="menu-entry-copy">
               <span>Carta completa · 32 páginas</span>
@@ -1480,41 +1456,6 @@
             </span>
             <span class="menu-entry-arrow" aria-hidden="true">↘</span>
           </button>
-
-          <div class="price-overview reveal" aria-label="Resumen de precios">
-            <article class="price-card">
-              <p class="kicker">Mediodía · lunes a viernes</p>
-              <h3>Menú y buffet</h3>
-              <div class="price-line">
-                <span>Menú · 4 platos + bebida + postre</span>
-                <strong>14,95 €</strong>
-              </div>
-              <div class="price-line">
-                <span>Buffet adultos</span>
-                <strong>16,95 €</strong>
-              </div>
-              <div class="price-line">
-                <span>Buffet niños</span>
-                <strong>12,95 €</strong>
-              </div>
-            </article>
-            <article class="price-card">
-              <p class="kicker">Noche, festivos y fin de semana</p>
-              <h3>Menú y buffet</h3>
-              <div class="price-line">
-                <span>Menú · 4 platos + postre</span>
-                <strong>16,50 €</strong>
-              </div>
-              <div class="price-line">
-                <span>Buffet adultos</span>
-                <strong>21,95 €</strong>
-              </div>
-              <div class="price-line">
-                <span>Buffet niños</span>
-                <strong>13,95 €</strong>
-              </div>
-            </article>
-          </div>
         </div>
       </section>
 
@@ -1549,11 +1490,11 @@
                   <span>Combinaciones listas para elegir</span>
                 </div>
                 <div class="takeaway-fact">
-                  <strong>931 862 778</strong>
+                  <strong><a href="tel:+34931862778">931 86 27 78</a></strong>
                   <span>Teléfono principal</span>
                 </div>
                 <div class="takeaway-fact">
-                  <strong>640 795 627</strong>
+                  <strong><a href="tel:+34640795627">640 79 56 27</a></strong>
                   <span>Teléfono alternativo</span>
                 </div>
               </div>
@@ -1565,7 +1506,7 @@
               </div>
             </article>
             <button class="takeaway-preview reveal" type="button" data-takeaway-open>
-              <img src="maruko-github-upload/assets/takeaway/flyer-1.jpg" alt="Carta de Maruko para llevar y a domicilio" />
+              <img loading="lazy" src="maruko-github-upload/assets/takeaway/flyer-1.jpg" alt="Carta de Maruko para llevar y a domicilio" />
             </button>
           </div>
         </div>
@@ -1575,43 +1516,80 @@
         <div class="container">
           <div class="section-title reveal">
             <div>
-              <p class="kicker">Cocina y sala</p>
-              <h2>Un japonés de barrio con gesto cuidado.</h2>
+              <p class="kicker">Maruko · Sants</p>
+              <h2 id="guide-title">Antes de venir</h2>
             </div>
-            <p>
-              La sala baja el volumen y pone el foco en lo que importa:
-              una mesa bien servida, platos reconocibles y una atmósfera que invita a quedarse.
-            </p>
+            <div class="guide-langs" role="group" aria-label="Idioma de las preguntas frecuentes">
+              <button type="button" lang="es" data-guide="es" aria-pressed="true" aria-controls="guide-es" data-title="Antes de venir">Español</button>
+              <button type="button" lang="ca" data-guide="ca" aria-pressed="false" aria-controls="guide-ca" data-title="Abans de venir">Català</button>
+              <button type="button" lang="en" data-guide="en" aria-pressed="false" aria-controls="guide-en" data-title="Plan your visit">English</button>
+            </div>
           </div>
-
-          <div class="intro-grid">
-            <div class="intro-image reveal">
-              <img src="maruko-github-upload/assets/maruko-interior.png" alt="Interior cálido de Maruko restaurante japonés" />
-            </div>
-            <div class="intro-copy reveal">
-              <p>
-                Maruko se vive como un lugar cercano, no como una cadena. La carta se lee con calma,
-                la sala acompaña y cada plato llega a la mesa sin exceso de ruido.
-              </p>
-              <div class="notes">
-                <div class="note">
-                  <strong>Para dos</strong>
-                  <span>Rolls, nigiri y un entrante caliente para una cena tranquila.</span>
-                </div>
-                <div class="note">
-                  <strong>Para grupo</strong>
-                  <span>Platos al centro y selección variada sin tener que estudiar toda la carta.</span>
-                </div>
-                <div class="note">
-                  <strong>Para llevar</strong>
-                  <span>Rolls y entrantes fáciles de elegir para una comida cómoda en casa.</span>
-                </div>
-                <div class="note">
-                  <strong>Para descubrir</strong>
-                  <span>Recomendaciones visibles para quien llega por primera vez.</span>
-                </div>
-              </div>
-            </div>
+          <div class="guide" id="guide-es" lang="es">
+            <details open>
+              <summary>¿Qué incluye el menú?</summary>
+              <p>De martes a viernes no festivos, el menú de mediodía cuesta 14,95 € e incluye cuatro platos, una bebida y un postre de la casa. Por la noche, los fines de semana y los festivos cuesta 16,50 € e incluye cuatro platos y un postre de la casa. La bebida se paga aparte.</p>
+            </details>
+            <details>
+              <summary>¿Cómo funciona el buffet a la carta?</summary>
+              <p>Toda la mesa elige buffet. Podéis pedir hasta seis platos por persona en cada ronda. Al mediodía de martes a viernes no festivos cuesta 16,95 € por adulto y 12,95 € por niño de hasta 1,30 m. Por la noche, los fines de semana y los festivos son 21,95 € y 13,95 €, respectivamente. Bebidas y postres aparte. Es obligatorio pedir al menos una bebida por persona. <a href="maruko-github-upload/carta-maruko.pdf" target="_blank" rel="noreferrer">Carta y condiciones</a>.</p>
+            </details>
+            <details>
+              <summary>¿Qué días abrís y cómo reservo?</summary>
+              <p>Abrimos de martes a domingo, de 12:30 a 16:30 y de 20:00 a 23:30. Los lunes cerramos. Para reservar o confirmar el horario en festivos, llama al <a href="tel:+34931862778">931 86 27 78</a>.</p>
+            </details>
+            <details>
+              <summary>¿Cómo llego en transporte público?</summary>
+              <p>Estamos en Carrer de Gavà, 89, Barcelona, a unos 5 minutos a pie de Magòria La Campana (FGC) y a unos 10 de Hostafrancs (L1). <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Maruko+restaurante+japon%C3%A9s%2C+Carrer+de+Gav%C3%A0+89%2C+Barcelona" target="_blank" rel="noreferrer">Cómo llegar</a>.</p>
+            </details>
+            <details>
+              <summary>¿Puedo pedir para llevar o a domicilio?</summary>
+              <p>La recogida no tiene pedido mínimo. Para entrega a domicilio, el mínimo es de 18 €. Consulta la <a href="#para-llevar">carta para llevar</a> y llama al <a href="tel:+34931862778">931 86 27 78</a> para confirmar la zona de reparto.</p>
+            </details>
+          </div>
+          <div class="guide" id="guide-ca" lang="ca" hidden>
+            <details open>
+              <summary>Què inclou el menú?</summary>
+              <p>De dimarts a divendres no festius, el menú de migdia costa 14,95 € i inclou quatre plats, una beguda i unes postres de la casa. A la nit, els caps de setmana i els festius costa 16,50 € i inclou quatre plats i unes postres de la casa. La beguda es paga a part.</p>
+            </details>
+            <details>
+              <summary>Com funciona el bufet a la carta?</summary>
+              <p>El bufet és per a tota la taula. Podeu demanar fins a sis plats per persona a cada ronda. Al migdia, de dimarts a divendres no festius, costa 16,95 € per adult i 12,95 € per infant de fins a 1,30 m. A la nit, els caps de setmana i els festius són 21,95 € i 13,95 €, respectivament. Begudes i postres a part. Cal demanar almenys una beguda per persona. <a href="maruko-github-upload/carta-maruko.pdf" target="_blank" rel="noreferrer">Carta i condicions</a>.</p>
+            </details>
+            <details>
+              <summary>Quin horari feu i com puc reservar?</summary>
+              <p>Obrim de dimarts a diumenge, de 12.30 a 16.30 h i de 20 a 23.30 h. Els dilluns tanquem. Per reservar o confirmar l’horari dels festius, truca al <a href="tel:+34931862778">931 86 27 78</a>.</p>
+            </details>
+            <details>
+              <summary>Com hi arribo en transport públic?</summary>
+              <p>Som al carrer de Gavà, 89, Barcelona, a uns 5 minuts a peu de Magòria La Campana (FGC) i a uns 10 d’Hostafrancs (L1). <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Maruko+restaurante+japon%C3%A9s%2C+Carrer+de+Gav%C3%A0+89%2C+Barcelona" target="_blank" rel="noreferrer">Com arribar-hi</a>.</p>
+            </details>
+            <details>
+              <summary>Feu menjar per emportar i servei a domicili?</summary>
+              <p>No hi ha comanda mínima per recollir al restaurant. Per a les comandes a domicili, el mínim és de 18 €. Consulta la <a href="#para-llevar">carta per emportar</a> i truca al <a href="tel:+34931862778">931 86 27 78</a> per confirmar la zona de repartiment.</p>
+            </details>
+          </div>
+          <div class="guide" id="guide-en" lang="en" hidden>
+            <details open>
+              <summary>What’s included in the set menu?</summary>
+              <p>Lunch from Tuesday to Friday (except public holidays) is €14.95 for four dishes, a drink and a house dessert. At dinner, on weekends and on public holidays, the set menu is €16.50 for four dishes and a house dessert. Drinks are extra at those times.</p>
+            </details>
+            <details>
+              <summary>How does the all-you-can-eat menu work?</summary>
+              <p>The whole table chooses this option. Order up to six dishes per person per round, served at your table. Lunch from Tuesday to Friday (except public holidays) is €16.95 per adult and €12.95 per child up to 1.30 m tall. At dinner, on weekends and on public holidays, the prices are €21.95 and €13.95 respectively. Drinks and desserts cost extra. At least one drink per person is required. <a href="maruko-github-upload/carta-maruko.pdf" target="_blank" rel="noreferrer">Menu and conditions (Spanish)</a>.</p>
+            </details>
+            <details>
+              <summary>When are you open and how do I book?</summary>
+              <p>Tuesday to Sunday, 12:30–16:30 and 20:00–23:30. Closed Mondays. Call <a href="tel:+34931862778">+34 931 86 27 78</a> to book a table or check holiday hours.</p>
+            </details>
+            <details>
+              <summary>How do I get there by public transport?</summary>
+              <p>We’re at Carrer de Gavà, 89, Barcelona, about a 5-minute walk from Magòria La Campana (FGC) or 10 minutes from Hostafrancs (Metro L1). <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Maruko+restaurante+japon%C3%A9s%2C+Carrer+de+Gav%C3%A0+89%2C+Barcelona" target="_blank" rel="noreferrer">Get directions</a>.</p>
+            </details>
+            <details>
+              <summary>Do you offer takeaway and delivery?</summary>
+              <p>No minimum order for pickup. Delivery orders start at €18. Check the <a href="#para-llevar">takeaway menu</a> and call <a href="tel:+34931862778">+34 931 86 27 78</a> to confirm your delivery area.</p>
+            </details>
           </div>
         </div>
       </section>
@@ -1624,23 +1602,21 @@
               <h2>La experiencia, contada por nuestros clientes.</h2>
             </div>
             <p>
-              La valoración pública de Google ayuda a conocer Maruko antes de venir:
-              sushi variado, buffet y una ubicación cómoda en Sants.
+              En Google puedes ver fotos de los platos que han pedido otros clientes
+              y leer sus comentarios sobre el buffet y el servicio.
             </p>
           </div>
 
           <div class="reviews-head reveal">
             <article class="rating-card">
               <span class="google-label">Valoración en Google</span>
-              <strong class="rating-number">4,5</strong>
-              <div class="stars" aria-label="4,5 de 5 estrellas">★★★★½</div>
-              <p>Más de 1.000 reseñas públicas en Google.</p>
+              <strong class="rating-number">4,6<small> / 5</small></strong>
+              <p>Más de 1.400 reseñas en Google.</p>
             </article>
             <article class="reviews-copy">
-              <h3>Más de 1.000 clientes ya han compartido su experiencia.</h3>
+              <h3>¿Qué dicen quienes ya han venido?</h3>
               <p>
-                Consulta opiniones recientes y fotografías de clientes directamente
-                en el perfil oficial de Google.
+                Consulta la puntuación actual y las reseñas más recientes en nuestro perfil.
               </p>
               <div>
                 <a
@@ -1649,47 +1625,10 @@
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Ver reseñas en Google
+                  Ver perfil en Google
                 </a>
               </div>
             </article>
-          </div>
-
-          <div class="review-carousel reveal" aria-label="Opiniones destacadas">
-            <div class="review-stage" aria-live="polite">
-              <article class="review-slide is-active">
-                <div class="review-stars" aria-label="5 estrellas">★★★★★</div>
-                <blockquote>
-                  “Una opción excelente para disfrutar de sushi variado en Sants, con
-                  buen servicio y una experiencia muy agradable.”
-                </blockquote>
-                <cite>Resumen de opiniones públicas de clientes</cite>
-              </article>
-              <article class="review-slide" aria-hidden="true">
-                <div class="review-stars" aria-label="5 estrellas">★★★★★</div>
-                <blockquote>
-                  “Comida muy rica, personal amable y atento, con una relación
-                  calidad-precio muy buena.”
-                </blockquote>
-                <cite>Resumen de una opinión pública en Tripadvisor</cite>
-              </article>
-              <article class="review-slide" aria-hidden="true">
-                <div class="review-stars" aria-label="5 estrellas">★★★★★</div>
-                <blockquote>
-                  “Sushi de calidad, platos calientes, servicio rápido y comida fresca.”
-                </blockquote>
-                <cite>Resumen de una opinión pública en Gastroranking</cite>
-              </article>
-            </div>
-            <div class="review-controls">
-              <button class="review-arrow" type="button" data-review-prev aria-label="Opinión anterior">←</button>
-              <div class="review-dots" aria-label="Seleccionar opinión">
-                <button class="review-dot is-active" type="button" data-review-index="0" aria-label="Ver opinión 1"></button>
-                <button class="review-dot" type="button" data-review-index="1" aria-label="Ver opinión 2"></button>
-                <button class="review-dot" type="button" data-review-index="2" aria-label="Ver opinión 3"></button>
-              </div>
-              <button class="review-arrow" type="button" data-review-next aria-label="Siguiente opinión">→</button>
-            </div>
           </div>
         </div>
       </section>
@@ -1699,11 +1638,11 @@
           <div class="section-title reveal">
             <div>
               <p class="kicker">Ubicación</p>
-              <h2>En Carrer de Gavà, a un paso de Sants.</h2>
+              <h2>Cómo llegar a Maruko.</h2>
             </div>
             <p>
-              La dirección está siempre a mano para llegar sin rodeos desde Sants,
-              Plaça d'Espanya o cualquier punto cercano de Barcelona.
+              A unos 5 minutos a pie de Magòria La Campana (FGC) o 10 minutos
+              de Hostafrancs (metro L1).
             </p>
           </div>
 
@@ -1750,7 +1689,7 @@
               </div>
               <a
                 class="button button-dark"
-                href="https://www.google.com/maps/search/?api=1&query=Carrer%20de%20Gav%C3%A0%2C%2089%2C%20Sants-Montju%C3%AFc%2C%2008014%20Barcelona"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Maruko+restaurante+japon%C3%A9s%2C+Carrer+de+Gav%C3%A0+89%2C+Barcelona"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -1764,18 +1703,17 @@
       <section class="closing" id="contacto">
         <div class="container closing-inner reveal">
           <div>
-            <h2>Una mesa japonesa tranquila en Sants-Montjuïc.</h2>
+            <h2>¿Reservamos una mesa?</h2>
             <p>
-              Maruko se presenta como un restaurante cercano, claro y apetecible:
-              primero la comida, después la sala, siempre con la dirección a mano.
+              Llámanos al <a href="tel:+34931862778">931 86 27 78</a> y dinos qué día y a qué hora quieres venir y cuántos seréis.
             </p>
           </div>
           <div class="closing-actions">
-            <a class="button button-accent" href="#carta">Ver carta</a>
+            <a class="button button-accent" href="tel:+34931862778">Llamar para reservar</a>
             <a class="button button-light" href="#para-llevar">Pedir para llevar</a>
             <a
               class="button button-light"
-              href="https://www.google.com/maps/search/?api=1&query=Carrer%20de%20Gav%C3%A0%2C%2089%2C%20Sants-Montju%C3%AFc%2C%2008014%20Barcelona"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Maruko+restaurante+japon%C3%A9s%2C+Carrer+de+Gav%C3%A0+89%2C+Barcelona"
               target="_blank"
               rel="noreferrer"
             >
@@ -1951,57 +1889,28 @@
         { threshold: 0.14 }
       );
 
+      document.documentElement.classList.add("js-reveal");
       document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 
-      const reviewCarousel = document.querySelector(".review-carousel");
-      const reviewSlides = Array.from(document.querySelectorAll(".review-slide"));
-      const reviewDots = Array.from(document.querySelectorAll(".review-dot"));
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let activeReview = 0;
-      let reviewTimer;
-
-      const showReview = (index) => {
-        activeReview = (index + reviewSlides.length) % reviewSlides.length;
-
-        reviewSlides.forEach((slide, slideIndex) => {
-          const active = slideIndex === activeReview;
-          slide.classList.toggle("is-active", active);
-          slide.setAttribute("aria-hidden", String(!active));
+      const guideButtons = document.querySelectorAll("[data-guide]");
+      function selectGuide(lang) {
+        guideButtons.forEach((button) => {
+          const selected = button.dataset.guide === lang;
+          button.setAttribute("aria-pressed", String(selected));
+          document.getElementById(button.getAttribute("aria-controls")).hidden = !selected;
+          if (selected) {
+            const title = document.getElementById("guide-title");
+            title.lang = lang;
+            title.textContent = button.dataset.title;
+          }
         });
-
-        reviewDots.forEach((dot, dotIndex) => {
-          dot.classList.toggle("is-active", dotIndex === activeReview);
-        });
-      };
-
-      const stopReviewTimer = () => window.clearInterval(reviewTimer);
-      const startReviewTimer = () => {
-        stopReviewTimer();
-        if (!reduceMotion) {
-          reviewTimer = window.setInterval(() => showReview(activeReview + 1), 5000);
-        }
-      };
-
-      document.querySelector("[data-review-prev]").addEventListener("click", () => {
-        showReview(activeReview - 1);
-        startReviewTimer();
+      }
+      guideButtons.forEach((button) => {
+        button.addEventListener("click", () => selectGuide(button.dataset.guide));
       });
-
-      document.querySelector("[data-review-next]").addEventListener("click", () => {
-        showReview(activeReview + 1);
-        startReviewTimer();
+      document.querySelectorAll("[data-guide-link]").forEach((link) => {
+        link.addEventListener("click", () => selectGuide(link.dataset.guideLink));
       });
-
-      reviewDots.forEach((dot) => {
-        dot.addEventListener("click", () => {
-          showReview(Number(dot.dataset.reviewIndex));
-          startReviewTimer();
-        });
-      });
-
-      reviewCarousel.addEventListener("mouseenter", stopReviewTimer);
-      reviewCarousel.addEventListener("mouseleave", startReviewTimer);
-      startReviewTimer();
     </script>
   </body>
 </html>
